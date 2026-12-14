@@ -1,0 +1,3595 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ==========================================================================
+   QUALUTION — THEORETICAL LESSON READER STYLES (FULL-PAGE WORKSPACE)
+   Adhering to Deep Space Dark Glassmorphism & High-Contrast Typography
+   ========================================================================== */
+
+
+.theory-reader-overlay.full-page-reader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: transparent !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  display: flex;
+  flex-direction: column;
+  color: #0f172a;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  animation: theoryFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateZ(0);
+}
+
+@keyframes theoryFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── STICKY COMMAND & PROGRESS HEADER ───────────────────────────────── */
+
+.theory-sticky-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 18, 30, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.topbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topbar-back-btn:hover {
+  background: rgba(15, 98, 254, 0.18);
+  border-color: rgba(15, 98, 254, 0.5);
+  color: #00f2ff;
+  transform: translateX(-2px);
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.topbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.breadcrumb-sprint {
+  color: #c084fc;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.breadcrumb-lesson {
+  color: #94a3b8;
+}
+
+.topbar-center {
+  flex: 1;
+  max-width: 320px;
+}
+
+.reading-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reading-progress-container .progress-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #00f2ff;
+}
+
+.reading-progress-container .progress-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.reading-progress-container .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0f62fe 0%, #00f2ff 100%);
+  transition: width 0.2s ease;
+  box-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topbar-switcher-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.topbar-xp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 20px;
+  color: #facc15;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.topbar-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.topbar-status-badge.completed {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.topbar-status-badge.ready {
+  background: rgba(15, 98, 254, 0.15);
+  border: 1px solid rgba(15, 98, 254, 0.4);
+  color: #60a5fa;
+}
+
+/* ── QUICK LESSON SELECTOR DRAWER ────────────────────────────────────── */
+
+.theory-lesson-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.theory-lesson-drawer-menu {
+  width: 360px;
+  height: 100%;
+  background: #111726;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: slideDrawer 0.25s ease;
+}
+
+@keyframes slideDrawer {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 12px;
+}
+
+.drawer-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.drawer-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.drawer-lessons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.drawer-lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.drawer-lesson-item:hover {
+  background: rgba(15, 98, 254, 0.12);
+  border-color: rgba(15, 98, 254, 0.3);
+  color: #ffffff;
+}
+
+.drawer-lesson-item.active {
+  background: rgba(0, 242, 255, 0.1);
+  border-color: #00f2ff;
+  color: #00f2ff;
+}
+
+.drawer-lesson-item .item-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.drawer-lesson-item .item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawer-lesson-item .item-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.drawer-lesson-item .item-meta {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.drawer-lesson-item .item-xp {
+  font-size: 11px;
+  font-weight: 700;
+  color: #facc15;
+}
+
+/* ── TWO-COLUMN MAIN WORKSPACE ──────────────────────────────────────── */
+
+.theory-reader-workspace {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  gap: 28px;
+  flex: 1;
+}
+
+/* Left Sticky Sidebar */
+.theory-reader-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 76px;
+  height: fit-content;
+}
+
+.sidebar-toc-card {
+  background: rgba(15, 22, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-toc-card .toc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toc-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.toc-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f1f5f9;
+}
+
+.toc-link.active {
+  background: rgba(15, 98, 254, 0.15);
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.toc-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.toc-link.active .toc-dot {
+  background: #00f2ff;
+  box-shadow: 0 0 8px #00f2ff;
+}
+
+.toc-link.practical-link,
+.toc-link.quiz-link {
+  margin-top: 4px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  padding-top: 8px;
+  color: #00f2ff;
+  font-weight: 600;
+}
+
+.sidebar-lab-card {
+  background: linear-gradient(135deg, rgba(15, 98, 254, 0.15), rgba(168, 85, 247, 0.1));
+  border: 1px solid rgba(15, 98, 254, 0.3);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-lab-card .card-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #00f2ff;
+}
+
+.sidebar-lab-card .card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.sidebar-lab-card .card-desc {
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.btn-sidebar-launch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 7px 12px;
+  background: #0f62fe;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-sidebar-launch:hover {
+  background: #0353e9;
+  box-shadow: 0 0 16px rgba(15, 98, 254, 0.5);
+}
+
+.sidebar-glossary-card {
+  background: rgba(15, 22, 36, 0.95);
+  border: 1px solid rgba(0, 242, 255, 0.3);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.glossary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #00f2ff;
+}
+
+.glossary-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.glossary-def {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.glossary-formula {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* Right Main Article Stage */
+.theory-reader-main-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* 1. HERO HEADER CARD */
+.theory-hero-header {
+  background: linear-gradient(135deg, rgba(20, 28, 48, 0.95) 0%, rgba(13, 19, 33, 0.9) 100%);
+  border: 1px solid rgba(77, 124, 254, 0.25);
+  border-radius: 20px;
+  padding: 32px 36px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-top-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-sprint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 20px;
+  color: #c084fc;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-step-pill {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #60a5fa;
+  text-transform: uppercase;
+}
+
+.hero-tag-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.hero-lesson-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-lesson-desc {
+  font-size: 16px;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hero-objectives-card {
+  margin-top: 8px;
+  background: rgba(10, 15, 28, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.objectives-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #e2e8f0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px 16px;
+}
+
+.objective-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.objective-item .obj-icon {
+  color: #00f2ff;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* AI IDE Tutor Launch Banner in Hero Header */
+.hero-ai-tutor-banner {
+  margin-top: 10px;
+  background: linear-gradient(135deg, rgba(15, 98, 254, 0.18) 0%, rgba(168, 85, 247, 0.16) 100%);
+  border: 1px solid rgba(0, 242, 255, 0.35);
+  border-radius: 14px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 8px 24px rgba(0, 242, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+.hero-ai-tutor-banner .banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.hero-ai-tutor-banner .banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #00f2ff;
+}
+
+.hero-ai-tutor-banner .banner-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.hero-ai-tutor-banner .banner-desc {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.btn-hero-launch-tutor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #0f62fe 0%, #7c3aed 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(15, 98, 254, 0.4);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-hero-launch-tutor:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.5);
+  border-color: #00f2ff;
+}
+
+/* Light Mode Overrides for AI IDE Tutor Banner */
+[data-theme="light"] .hero-ai-tutor-banner,
+.light .hero-ai-tutor-banner {
+  background: linear-gradient(135deg, rgba(15, 98, 254, 0.06) 0%, rgba(124, 58, 237, 0.06) 100%);
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .hero-ai-tutor-banner .banner-badge,
+.light .hero-ai-tutor-banner .banner-badge {
+  color: #0284c7;
+}
+
+[data-theme="light"] .hero-ai-tutor-banner .banner-title,
+.light .hero-ai-tutor-banner .banner-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .hero-ai-tutor-banner .banner-desc,
+.light .hero-ai-tutor-banner .banner-desc {
+  color: #334155;
+}
+
+[data-theme="light"] .btn-hero-launch-tutor,
+.light .btn-hero-launch-tutor {
+  background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.3);
+}
+
+
+/* 2. RICH SECTION CARDS & KATEX MATHEMATICAL FORMULAS */
+
+.theory-sections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.theory-section-card {
+  background: rgba(16, 24, 40, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(16px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.theory-section-card:hover {
+  border-color: rgba(77, 124, 254, 0.3);
+}
+
+.section-heading {
+  font-size: 21px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-paragraph {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
+
+.section-paragraph p {
+  margin: 0 0 12px 0;
+}
+
+.section-paragraph p:last-child {
+  margin-bottom: 0;
+}
+
+/* KaTeX Formula Card */
+.theory-formula-card {
+  background: linear-gradient(135deg, rgba(9, 14, 26, 0.9), rgba(15, 23, 42, 0.85));
+  border: 1px solid rgba(0, 242, 255, 0.3);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.08);
+}
+
+.formula-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.formula-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #00f2ff;
+}
+
+.btn-copy-formula {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-copy-formula:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.formula-katex-display {
+  padding: 12px 0;
+  font-size: 18px;
+  color: #ffffff;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.formula-caption {
+  font-size: 12.5px;
+  color: #94a3b8;
+  font-style: italic;
+  text-align: center;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  padding-top: 8px;
+}
+
+/* Callout Box */
+.theory-callout-card {
+  display: flex;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.theory-callout-card.insight {
+  background: rgba(0, 242, 255, 0.06);
+  border-color: rgba(0, 242, 255, 0.3);
+}
+
+.theory-callout-card.tip {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.theory-callout-card.warning {
+  background: rgba(245, 158, 11, 0.06);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.theory-callout-card.info {
+  background: rgba(15, 98, 254, 0.06);
+  border-color: rgba(15, 98, 254, 0.3);
+}
+
+.callout-icon-box {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.callout-icon-box .icon-insight { color: #00f2ff; }
+.callout-icon-box .icon-tip { color: #34d399; }
+.callout-icon-box .icon-warning { color: #facc15; }
+.callout-icon-box .icon-info { color: #60a5fa; }
+
+.callout-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.callout-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.callout-text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* Key Takeaway Card */
+.theory-takeaway-card {
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.12), rgba(15, 98, 254, 0.08));
+  border-left: 4px solid #c084fc;
+  border-radius: 0 12px 12px 0;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.takeaway-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #c084fc;
+}
+
+.takeaway-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 3. CLASSICAL BIT VS QUBIT COMPARISON TABLE */
+
+.theory-comparison-card {
+  background: rgba(16, 24, 40, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comp-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comp-header h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.comp-table-wrapper {
+  overflow-x: auto;
+}
+
+.quantum-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.quantum-comparison-table th {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12px 16px;
+  font-weight: 700;
+  color: #60a5fa;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quantum-comparison-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+}
+
+.quantum-comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 4. PRACTICAL LAB GATEWAY CARD */
+
+.theory-practical-gateway-card {
+  background: linear-gradient(135deg, rgba(15, 98, 254, 0.18), rgba(0, 242, 255, 0.08));
+  border: 1px solid rgba(0, 242, 255, 0.35);
+  border-radius: 18px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 12px 36px rgba(0, 242, 255, 0.1);
+}
+
+.gateway-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #00f2ff;
+}
+
+.gateway-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.gateway-desc {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.btn-launch-practical {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 10px 20px;
+  background: #0f62fe;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-launch-practical:hover {
+  background: #0353e9;
+  box-shadow: 0 0 24px rgba(15, 98, 254, 0.6);
+  transform: translateY(-1px);
+}
+
+/* 5. CONCEPT CHECKPOINT / FORMAL ASSESSMENT */
+
+.theory-quiz-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.theory-single-quiz-card,
+.theory-multi-quiz-container {
+  background: rgba(16, 24, 40, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-card-header,
+.multi-quiz-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #facc15;
+}
+
+.quiz-question-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.quiz-options-list,
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #e2e8f0;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  background: rgba(15, 98, 254, 0.1);
+  border-color: rgba(15, 98, 254, 0.4);
+}
+
+.quiz-option-btn.selected {
+  background: rgba(15, 98, 254, 0.15);
+  border-color: #0f62fe;
+}
+
+.quiz-option-btn.correct {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.quiz-option-btn.incorrect {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+}
+
+.opt-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.quiz-option-btn.correct .opt-badge {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.quiz-option-btn.incorrect .opt-badge {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.quiz-feedback-banner {
+  margin-top: 8px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-feedback-banner.success {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.quiz-feedback-banner.error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.feedback-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.feedback-body {
+  font-size: 13.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Multi Question Grid */
+.multi-questions-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.multi-q-card {
+  background: rgba(10, 15, 28, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.q-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.q-explanation {
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.q-explanation.correct {
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+}
+
+.q-explanation.incorrect {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+}
+
+.multi-submit-bar {
+  margin-top: 12px;
+}
+
+.btn-submit-assessment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 24px;
+  background: #0f62fe;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-submit-assessment:hover:not(:disabled) {
+  background: #0353e9;
+  box-shadow: 0 0 24px rgba(15, 98, 254, 0.5);
+}
+
+.btn-submit-assessment:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.assessment-result-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-radius: 12px;
+}
+
+.assessment-result-banner.pass {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.assessment-result-banner.retry {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.result-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.result-info h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.result-info p {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.btn-retry-assessment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theory-manual-complete-card {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-mark-completed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-mark-completed:hover {
+  background: #059669;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.5);
+}
+
+/* 6. PREV / NEXT LESSON PAGINATION FOOTER */
+
+.theory-pagination-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-nav-col {
+  flex: 1;
+}
+
+.footer-nav-col.center {
+  display: flex;
+  justify-content: center;
+}
+
+.footer-nav-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: rgba(16, 24, 40, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.footer-nav-card:hover {
+  background: rgba(15, 98, 254, 0.15);
+  border-color: rgba(15, 98, 254, 0.4);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-nav-card.finish {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(15, 98, 254, 0.2));
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.nav-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-text-group.text-right {
+  text-align: right;
+  margin-left: auto;
+}
+
+.nav-sub {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #00f2ff;
+}
+
+.nav-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.btn-footer-close {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-footer-close:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+/* ── RESPONSIVE BREAKPOINTS ─────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .theory-reader-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-center {
+    display: none;
+  }
+
+  .theory-hero-header {
+    padding: 20px;
+  }
+
+  .hero-lesson-title {
+    font-size: 24px;
+  }
+
+  .theory-section-card {
+    padding: 20px;
+  }
+}
+
+/* ── TOPBAR THEME TOGGLE BUTTON ──────────────────────────────────────── */
+
+.topbar-theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topbar-theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   QUALUTION THEORETICAL READER — LIGHT THEME OVERRIDES
+   ══════════════════════════════════════════════════════════════════════ */
+
+[data-theme="light"] .theory-reader-overlay.full-page-reader,
+.light .theory-reader-overlay.full-page-reader {
+  background: #f8fafc;
+  background-image: 
+    radial-gradient(ellipse at 15% 10%, rgba(15, 98, 254, 0.06), transparent 50%),
+    radial-gradient(ellipse at 85% 90%, rgba(124, 58, 237, 0.05), transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(13, 148, 136, 0.03), transparent 60%);
+  color: #0f172a;
+}
+
+/* Sticky topbar in light theme */
+[data-theme="light"] .theory-sticky-topbar,
+.light .theory-sticky-topbar {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #cbd5e1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .topbar-back-btn,
+[data-theme="light"] .topbar-switcher-btn,
+[data-theme="light"] .topbar-theme-toggle-btn,
+.light .topbar-back-btn,
+.light .topbar-switcher-btn,
+.light .topbar-theme-toggle-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+[data-theme="light"] .topbar-back-btn:hover,
+[data-theme="light"] .topbar-switcher-btn:hover,
+[data-theme="light"] .topbar-theme-toggle-btn:hover,
+.light .topbar-back-btn:hover,
+.light .topbar-switcher-btn:hover,
+.light .topbar-theme-toggle-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+[data-theme="light"] .topbar-divider,
+.light .topbar-divider {
+  background: #cbd5e1;
+}
+
+[data-theme="light"] .breadcrumb-lesson,
+.light .breadcrumb-lesson {
+  color: #64748b;
+}
+
+[data-theme="light"] .breadcrumb-sprint,
+.light .breadcrumb-sprint {
+  color: #7c3aed;
+}
+
+[data-theme="light"] .reading-progress-container .progress-track,
+.light .reading-progress-container .progress-track {
+  background: #e2e8f0;
+}
+
+[data-theme="light"] .reading-progress-container .progress-label,
+.light .reading-progress-container .progress-label {
+  color: #0284c7;
+}
+
+/* Cards & Containers in light theme */
+[data-theme="light"] .theory-hero-header,
+[data-theme="light"] .sidebar-toc-card,
+[data-theme="light"] .sidebar-glossary-card,
+[data-theme="light"] .sidebar-lab-card,
+[data-theme="light"] .hero-objectives-card,
+[data-theme="light"] .theory-section-card,
+[data-theme="light"] .theory-comparison-card,
+[data-theme="light"] .theory-quiz-card,
+[data-theme="light"] .theory-assessment-card,
+[data-theme="light"] .theory-lesson-drawer-menu,
+.light .theory-hero-header,
+.light .sidebar-toc-card,
+.light .sidebar-glossary-card,
+.light .sidebar-lab-card,
+.light .hero-objectives-card,
+.light .theory-section-card,
+.light .theory-comparison-card,
+.light .theory-quiz-card,
+.light .theory-assessment-card,
+.light .theory-lesson-drawer-menu {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  color: #0f172a;
+}
+
+[data-theme="light"] .hero-lesson-title,
+[data-theme="light"] .section-heading,
+[data-theme="light"] .comp-header h3,
+[data-theme="light"] .toc-header,
+[data-theme="light"] .drawer-title,
+.light .hero-lesson-title,
+.light .section-heading,
+.light .comp-header h3,
+.light .toc-header,
+.light .drawer-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .hero-lesson-desc,
+[data-theme="light"] .section-paragraph,
+[data-theme="light"] .objective-item,
+[data-theme="light"] .glossary-def,
+[data-theme="light"] .lab-card-desc,
+.light .hero-lesson-desc,
+.light .section-paragraph,
+.light .objective-item,
+.light .glossary-def,
+.light .lab-card-desc {
+  color: #334155;
+}
+
+[data-theme="light"] .toc-link,
+.light .toc-link {
+  color: #64748b;
+}
+
+[data-theme="light"] .toc-link:hover,
+[data-theme="light"] .toc-link.active,
+.light .toc-link:hover,
+.light .toc-link.active {
+  background: #f1f5f9;
+  color: #0284c7;
+}
+
+[data-theme="light"] .toc-link.active,
+.light .toc-link.active {
+  border-left-color: #0284c7;
+}
+
+/* Formula card in light mode */
+[data-theme="light"] .theory-formula-card,
+.light .theory-formula-card {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .formula-header .formula-label,
+.light .formula-header .formula-label {
+  color: #0284c7;
+}
+
+[data-theme="light"] .copy-formula-btn,
+.light .copy-formula-btn {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+[data-theme="light"] .copy-formula-btn:hover,
+.light .copy-formula-btn:hover {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-theme="light"] :not(.mario-formula-scoreboard) > .katex-display,
+[data-theme="light"] :not(.mario-formula-scoreboard) .katex:not(.mario-formula-scoreboard *),
+.light :not(.mario-formula-scoreboard) > .katex-display,
+.light :not(.mario-formula-scoreboard) .katex:not(.mario-formula-scoreboard *) {
+  color: #0f172a;
+}
+
+/* Key Takeaway Card in light theme */
+[data-theme="light"] .theory-takeaway-card,
+.light .theory-takeaway-card {
+  background: linear-gradient(135deg, rgba(15, 98, 254, 0.06) 0%, rgba(124, 58, 237, 0.06) 100%);
+  border-left-color: #0284c7;
+}
+
+[data-theme="light"] .takeaway-text,
+.light .takeaway-text {
+  color: #1e293b;
+}
+
+/* Comparison table in light theme */
+[data-theme="light"] .quantum-comparison-table th,
+.light .quantum-comparison-table th {
+  background: #f1f5f9;
+  color: #0284c7;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+[data-theme="light"] .quantum-comparison-table td,
+.light .quantum-comparison-table td {
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+[data-theme="light"] .quantum-comparison-table tr:nth-child(even),
+.light .quantum-comparison-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* Quiz options in light theme */
+[data-theme="light"] .quiz-option-btn,
+[data-theme="light"] .assessment-opt-btn,
+.light .quiz-option-btn,
+.light .assessment-opt-btn {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-theme="light"] .quiz-option-btn:hover:not(:disabled),
+[data-theme="light"] .assessment-opt-btn:hover,
+.light .quiz-option-btn:hover:not(:disabled),
+.light .assessment-opt-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+[data-theme="light"] .quiz-option-btn.selected,
+[data-theme="light"] .assessment-opt-btn.selected,
+.light .quiz-option-btn.selected,
+.light .assessment-opt-btn.selected {
+  background: rgba(124, 58, 237, 0.08);
+  border-color: #7c3aed;
+  color: #6d28d9;
+}
+
+[data-theme="light"] .quiz-option-btn.correct,
+.light .quiz-option-btn.correct {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: #10b981;
+  color: #047857;
+}
+
+[data-theme="light"] .quiz-option-btn.wrong,
+.light .quiz-option-btn.wrong {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+  color: #b91c1c;
+}
+
+/* Footer Nav cards in light theme */
+[data-theme="light"] .footer-nav-card,
+.light .footer-nav-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  color: #0f172a;
+}
+
+[data-theme="light"] .footer-nav-card:hover,
+.light .footer-nav-card:hover {
+  background: #f8fafc;
+  border-color: #0284c7;
+}
+
+[data-theme="light"] .btn-footer-close,
+.light .btn-footer-close {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+[data-theme="light"] .btn-footer-close:hover,
+.light .btn-footer-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Drawer item list in light theme */
+[data-theme="light"] .drawer-lesson-item,
+.light .drawer-lesson-item {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+[data-theme="light"] .drawer-lesson-item .item-title,
+.light .drawer-lesson-item .item-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .drawer-lesson-item:hover,
+.light .drawer-lesson-item:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .drawer-lesson-item.active,
+.light .drawer-lesson-item.active {
+  background: rgba(124, 58, 237, 0.08);
+  border-color: #7c3aed;
+}
+
+/* Callout box light theme styling */
+[data-theme="light"] .theory-callout-card,
+.light .theory-callout-card {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .theory-callout-card.insight,
+.light .theory-callout-card.insight {
+  background: rgba(2, 132, 199, 0.06);
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+[data-theme="light"] .theory-callout-card.insight .callout-title,
+.light .theory-callout-card.insight .callout-title {
+  color: #0369a1;
+}
+
+[data-theme="light"] .theory-callout-card.tip,
+.light .theory-callout-card.tip {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="light"] .theory-callout-card.tip .callout-title,
+.light .theory-callout-card.tip .callout-title {
+  color: #047857;
+}
+
+[data-theme="light"] .theory-callout-card.warning,
+.light .theory-callout-card.warning {
+  background: rgba(217, 119, 6, 0.06);
+  border-color: rgba(217, 119, 6, 0.3);
+}
+
+[data-theme="light"] .theory-callout-card.warning .callout-title,
+.light .theory-callout-card.warning .callout-title {
+  color: #b45309;
+}
+
+[data-theme="light"] .theory-callout-card.info,
+.light .theory-callout-card.info {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+[data-theme="light"] .theory-callout-card.info .callout-title,
+.light .theory-callout-card.info .callout-title {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .callout-title,
+.light .callout-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .callout-text,
+.light .callout-text {
+  color: #334155;
+}
+
+/* Hero Header & Learning Objectives Light Theme Overrides */
+[data-theme="light"] .theory-hero-header,
+.light .theory-hero-header {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .hero-lesson-title,
+.light .hero-lesson-title {
+  color: #0f172a;
+  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .hero-lesson-desc,
+.light .hero-lesson-desc {
+  color: #334155;
+}
+
+[data-theme="light"] .hero-sprint-pill,
+.light .hero-sprint-pill {
+  background: rgba(124, 58, 237, 0.08);
+  border-color: rgba(124, 58, 237, 0.28);
+  color: #7c3aed;
+}
+
+[data-theme="light"] .hero-step-pill,
+.light .hero-step-pill {
+  color: #0284c7;
+}
+
+[data-theme="light"] .hero-tag-pill,
+.light .hero-tag-pill {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+[data-theme="light"] .hero-objectives-card,
+.light .hero-objectives-card {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .objectives-header,
+.light .objectives-header {
+  color: #0f172a;
+}
+
+[data-theme="light"] .objective-item,
+.light .objective-item {
+  color: #1e293b;
+}
+
+[data-theme="light"] .objective-item .obj-icon,
+.light .objective-item .obj-icon {
+  color: #0d9488;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SUPER QUALUTION BROS. · THEORETICAL LESSON READER RETRO MARIO ARCADE
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* CRT Scanlines Overlay - Disabled for clean white cloud background */
+.mario-scanlines {
+  display: none !important;
+}
+
+.mario-arcade-font {
+  font-family: 'Press Start 2P', monospace !important;
+  letter-spacing: 0.05em;
+}
+
+/* ── Container Overrides: Clean White Cloud Style Background ── */
+.mario-theme-reader,
+[data-theme="light"] .mario-theme-reader,
+[data-theme="dark"] .mario-theme-reader {
+  background: transparent !important;
+  color: #0f172a !important;
+}
+
+/* White Cloud Backdrop & Floating Clouds — Fixed GPU Accelerated Layer */
+.lp-mario-white-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #ffffff !important;
+  background-image: 
+    radial-gradient(ellipse 90% 40% at 50% 0%, #f0fdf4 0%, transparent 60%),
+    radial-gradient(ellipse 80% 35% at 20% 40%, #fefce8 0%, transparent 50%),
+    radial-gradient(ellipse 80% 35% at 80% 40%, #f0f9ff 0%, transparent 50%),
+    radial-gradient(ellipse 140px 90px at 15% 15%, rgba(255, 255, 255, 0.95) 0%, transparent 70%),
+    radial-gradient(ellipse 220px 110px at 35% 8%, rgba(255, 255, 255, 0.92) 0%, transparent 70%),
+    radial-gradient(ellipse 180px 95px at 75% 14%, rgba(255, 255, 255, 0.94) 0%, transparent 70%),
+    radial-gradient(ellipse 240px 120px at 85% 6%, rgba(255, 255, 255, 0.9) 0%, transparent 70%),
+    linear-gradient(180deg, #dcf0fb 0%, #e8f5fd 25%, #f4f9fe 55%, #ffffff 100%) !important;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.lp-mario-clouds-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lp-mario-cloud {
+  position: absolute;
+  image-rendering: pixelated;
+  opacity: 0.88;
+}
+
+.cloud-drift-1 {
+  top: 40px;
+  left: 5%;
+  width: 110px;
+  animation: mario-cloud-float 35s linear infinite;
+}
+
+.cloud-drift-2 {
+  top: 120px;
+  left: 35%;
+  width: 140px;
+  animation: mario-cloud-float 45s linear infinite reverse;
+}
+
+.cloud-drift-3 {
+  top: 60px;
+  left: 68%;
+  width: 100px;
+  animation: mario-cloud-float 40s linear infinite;
+}
+
+.cloud-drift-4 {
+  top: 190px;
+  left: 82%;
+  width: 130px;
+  animation: mario-cloud-float 50s linear infinite reverse;
+}
+
+.cloud-drift-5 {
+  top: 250px;
+  left: 18%;
+  width: 90px;
+  opacity: 0.7;
+  animation: mario-cloud-float 38s linear infinite;
+}
+
+@keyframes mario-cloud-float {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(35px); }
+  100% { transform: translateX(0); }
+}
+
+/* ── Top Arcade HUD Bar ──────────────────────────────────────── */
+.mario-arcade-hud {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: #000000 !important;
+  border-bottom: 3px solid #ffc700 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+  font-family: 'Press Start 2P', monospace;
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+}
+
+[data-theme="light"] .mario-arcade-hud,
+.light .mario-arcade-hud {
+  background: #000000 !important;
+  border-bottom: 3px solid #ffc700 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+}
+
+.mario-arcade-hud .topbar-inner {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 56px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+}
+
+.mario-arcade-hud .topbar-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+
+.mario-arcade-hud .topbar-back-btn,
+.mario-hud-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: #e52521 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 2px 2px 0 #000000 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 8.5px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+[data-theme="light"] .mario-hud-btn,
+.light .mario-hud-btn,
+[data-theme="light"] .topbar-back-btn.mario-hud-btn,
+.light .topbar-back-btn.mario-hud-btn,
+[data-theme="light"] .topbar-switcher-btn.mario-hud-btn,
+.light .topbar-switcher-btn.mario-hud-btn {
+  background: #e52521 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+}
+
+.mario-hud-btn:hover {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 3px 3px 0 #000000 !important;
+  background: #ff3b30 !important;
+}
+
+.mario-hud-btn:active {
+  transform: translate(1px, 1px) !important;
+  box-shadow: 1px 1px 0 #000000 !important;
+}
+
+.mario-arcade-hud .topbar-divider {
+  width: 2px !important;
+  height: 22px !important;
+  background: #2a263c !important;
+  margin: 0 4px !important;
+  flex-shrink: 0 !important;
+}
+
+.mario-btn-qblock-icon {
+  width: 14px !important;
+  height: 14px !important;
+  image-rendering: pixelated !important;
+  flex-shrink: 0 !important;
+}
+
+.mario-hud-stage-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+.mario-badge-world {
+  font-size: 9.5px !important;
+  color: #ffd700 !important;
+  text-shadow: 1px 1px 0 #000000 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  white-space: nowrap !important;
+}
+
+.mario-badge-tag {
+  font-size: 8px !important;
+  background: rgba(255, 215, 0, 0.15) !important;
+  color: #ffea79 !important;
+  border: 1px solid rgba(255, 215, 0, 0.4) !important;
+  padding: 3px 7px !important;
+  font-family: 'Press Start 2P', monospace !important;
+  white-space: nowrap !important;
+}
+
+/* ── HUD Center Progress ─────────────────────────────────────── */
+.mario-arcade-hud .topbar-center {
+  flex: 0 1 220px !important;
+  min-width: 130px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 1 !important;
+  margin: 0 10px !important;
+}
+
+.mario-progress-box {
+  width: 100% !important;
+  max-width: 220px !important;
+}
+
+.mario-progress-hud-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  font-size: 7.5px !important;
+  color: #ffd700 !important;
+  margin-bottom: 4px !important;
+  letter-spacing: 0.05em !important;
+  text-shadow: 1px 1px 0 #000 !important;
+  white-space: nowrap !important;
+}
+
+.mario-progress-label,
+.mario-progress-val {
+  white-space: nowrap !important;
+  font-family: 'Press Start 2P', monospace !important;
+}
+
+.mario-progress-track {
+  height: 8px !important;
+  background: #1e1b2e !important;
+  border: 2px solid #000 !important;
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.6) !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+
+.mario-progress-fill {
+  background: linear-gradient(90deg, #ff9000 0%, #ffd700 50%, #44d62c 100%) !important;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.8) !important;
+  height: 100% !important;
+}
+
+/* ── HUD Right Cluster ───────────────────────────────────────── */
+.mario-arcade-hud .topbar-right,
+.mario-hud-cluster {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  margin-left: auto !important;
+}
+
+.mario-hud-coin-counter {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 10px !important;
+  color: #ffd700 !important;
+  text-shadow: 1px 1px 0 #000 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.mario-coin-icon {
+  width: 14px !important;
+  height: 14px !important;
+  image-rendering: pixelated !important;
+  flex-shrink: 0 !important;
+}
+
+.mario-coin-icon.spin {
+  animation: mario-coin-spin 1.2s infinite steps(4);
+}
+
+@keyframes mario-coin-spin {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0.2); }
+  100% { transform: scaleX(1); }
+}
+
+.mario-xp-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: rgba(255, 215, 0, 0.12) !important;
+  border: 2px solid #ffc700 !important;
+  height: 32px !important;
+  padding: 0 8px !important;
+  font-size: 8px !important;
+  color: #ffd700 !important;
+  border-radius: 0 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+[data-theme="light"] .mario-xp-badge,
+.light .mario-xp-badge {
+  background: rgba(255, 215, 0, 0.12) !important;
+  border: 2px solid #ffc700 !important;
+  color: #ffd700 !important;
+}
+
+.mario-star-hud-icon {
+  width: 14px !important;
+  height: 14px !important;
+  image-rendering: pixelated !important;
+  flex-shrink: 0 !important;
+  animation: mario-star-shine 1s infinite alternate;
+}
+
+@keyframes mario-star-shine {
+  0% { filter: drop-shadow(0 0 2px #ffc700); }
+  100% { filter: drop-shadow(0 0 8px #fffb00) brightness(1.2); }
+}
+
+.mario-audio-toggle-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: #140d2b !important;
+  border: 2px solid #3b3254 !important;
+  color: #e2e8f0 !important;
+  height: 32px !important;
+  padding: 0 8px !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 7.5px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="light"] .mario-audio-toggle-btn,
+.light .mario-audio-toggle-btn {
+  background: #140d2b !important;
+  border: 2px solid #3b3254 !important;
+  color: #e2e8f0 !important;
+}
+
+.mario-audio-toggle-btn:hover {
+  background: rgba(255, 215, 0, 0.2) !important;
+  border-color: #ffd700 !important;
+  color: #ffd700 !important;
+}
+
+.mario-audio-toggle-btn .audio-label {
+  white-space: nowrap !important;
+}
+
+.mario-theme-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #140d2b !important;
+  border: 2px solid #3b3254 !important;
+  border-radius: 0 !important;
+  height: 32px !important;
+  width: 32px !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="light"] .mario-theme-btn,
+.light .mario-theme-btn {
+  background: #140d2b !important;
+  border: 2px solid #3b3254 !important;
+}
+
+.mario-theme-btn:hover {
+  border-color: #60a5fa !important;
+  background: #1f1442 !important;
+}
+
+.mario-status-cleared {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: #00a800 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 2px 2px 0 #000000 !important;
+  font-size: 8px !important;
+  font-family: 'Press Start 2P', monospace !important;
+  border-radius: 0 !important;
+  height: 32px !important;
+  padding: 0 9px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.mario-status-active {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: #0f62fe !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 2px 2px 0 #000000 !important;
+  font-size: 8px !important;
+  font-family: 'Press Start 2P', monospace !important;
+  border-radius: 0 !important;
+  height: 32px !important;
+  padding: 0 9px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 1200px) {
+  .mario-arcade-hud .mario-badge-tag {
+    display: none !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .mario-arcade-hud .topbar-center {
+    display: none !important;
+  }
+  .mario-audio-toggle-btn .audio-label {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .mario-xp-badge {
+    display: none !important;
+  }
+}
+
+/* ── Level Select Drawer ─────────────────────────────────────── */
+.mario-drawer-overlay {
+  background: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(8px);
+}
+
+.mario-drawer-menu {
+  background: #140d2b !important;
+  border: 4px solid #ffc700 !important;
+  box-shadow: 8px 8px 0 #000 !important;
+  border-radius: 0 !important;
+}
+
+.mario-drawer-header {
+  border-bottom: 3px solid #ffc700 !important;
+  padding: 14px 20px !important;
+}
+
+.mario-drawer-header .drawer-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #ffd700;
+}
+
+.drawer-block-icon {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+}
+
+.mario-close-btn {
+  background: #e52521 !important;
+  color: #fff !important;
+  border: 2px solid #000 !important;
+  box-shadow: 2px 2px 0 #000 !important;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 0 !important;
+  cursor: pointer;
+}
+
+.mario-drawer-item {
+  border: 2px solid #2a2245 !important;
+  border-radius: 0 !important;
+  margin-bottom: 8px !important;
+  background: #1e153b !important;
+  transition: all 0.15s ease !important;
+}
+
+.mario-drawer-item:hover,
+.mario-drawer-item.active {
+  border-color: #ffd700 !important;
+  background: #2b1f52 !important;
+  transform: translateX(4px);
+}
+
+.mario-item-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #ffd700 !important;
+}
+
+.mario-drawer-cleared-star {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #44d62c;
+}
+
+.mario-xp-pill {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #f59e0b;
+}
+
+/* ── Sidebar (Quest Log & Warp Zone) ─────────────────────────── */
+.mario-sidebar-card {
+  background: #140d2b !important;
+  border: 3px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+  margin-bottom: 20px !important;
+}
+
+[data-theme="light"] .mario-sidebar-card {
+  background: #ffffff !important;
+  border: 3px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+}
+
+.mario-card-header {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 10px !important;
+  color: #ffd700 !important;
+  border-bottom: 2px solid #ffc700 !important;
+  padding: 12px 16px !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-theme="light"] .mario-card-header {
+  color: #e52521 !important;
+  border-bottom-color: #e52521 !important;
+}
+
+.mario-side-icon {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.mario-toc-link {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 13px !important;
+  border-radius: 0 !important;
+  border-left: 3px solid transparent !important;
+  transition: all 0.15s ease !important;
+}
+
+.mario-toc-link:hover,
+.mario-toc-link.active {
+  background: rgba(255, 215, 0, 0.1) !important;
+  border-left: 3px solid #ffd700 !important;
+  color: #ffd700 !important;
+}
+
+.mario-toc-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #ffd700;
+  margin-right: 6px;
+}
+
+.mario-pipe-mini-icon,
+.mario-star-mini-icon {
+  width: 14px;
+  height: 14px;
+  image-rendering: pixelated;
+  margin-right: 6px;
+}
+
+/* Warp Zone Card */
+.mario-warp-card {
+  background: linear-gradient(135deg, #022b10 0%, #05481d 100%) !important;
+  border: 3px solid #00a800 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.mario-pipe-header-art {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -10px;
+}
+
+.mario-sidebar-pipe-img {
+  width: 44px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+}
+
+.mario-warp-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px !important;
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid #ffd700 !important;
+  color: #ffd700 !important;
+  border-radius: 0 !important;
+  padding: 4px 8px !important;
+}
+
+.mario-warp-title {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 11px !important;
+  color: #ffffff !important;
+  margin: 10px 0 6px 0 !important;
+  line-height: 1.4 !important;
+}
+
+.mario-warp-desc {
+  font-size: 12px !important;
+  color: #a7f3d0 !important;
+  line-height: 1.5 !important;
+}
+
+.mario-warp-launch-btn {
+  background: #00a800 !important;
+  color: #ffffff !important;
+  border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 #000 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 9px !important;
+  border-radius: 0 !important;
+  margin-top: 12px !important;
+  padding: 10px 14px !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mario-warp-launch-btn:hover {
+  background: #00c900 !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #000 !important;
+}
+
+/* Glossary Card */
+.mario-glossary-card {
+  background: #140d2b !important;
+  border: 3px solid #ffc700 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+}
+
+.mario-glossary-header {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 9px !important;
+  color: #ffd700 !important;
+}
+
+.mario-glossary-icon {
+  width: 14px;
+  height: 14px;
+  image-rendering: pixelated;
+  margin-right: 6px;
+}
+
+.mario-formula-mini {
+  background: #090614;
+  border: 1px solid #3b2a6b;
+  padding: 6px;
+  margin-top: 8px;
+}
+
+/* ── Hero Header Stage Card ──────────────────────────────────── */
+.mario-hero-stage-card {
+  background: #140d2b !important;
+  border: 4px solid #000 !important;
+  box-shadow: 6px 6px 0 #000 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  margin-bottom: 28px !important;
+}
+
+[data-theme="light"] .mario-hero-stage-card {
+  background: #ffffff !important;
+}
+
+.mario-hero-banner-bar {
+  background: #000000;
+  border-bottom: 3px solid #ffc700;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.mario-hero-level-chip {
+  font-size: 10px;
+  color: #ffd700;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.mario-hero-time-chip {
+  font-size: 10px;
+  color: #ffffff;
+}
+
+.mario-hero-top-meta {
+  padding: 20px 24px 0 24px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mario-sprint-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 215, 0, 0.15);
+  border: 1px solid #ffc700;
+  color: #ffd700;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 4px 10px;
+}
+
+.mario-star-chip-icon {
+  width: 14px;
+  height: 14px;
+  image-rendering: pixelated;
+}
+
+.mario-step-chip {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #44d62c;
+  background: rgba(68, 214, 44, 0.12);
+  border: 1px solid rgba(68, 214, 44, 0.4);
+  padding: 4px 10px;
+}
+
+.mario-tag-chip {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  padding: 4px 10px;
+}
+
+.mario-stage-title {
+  padding: 12px 24px 0 24px;
+  font-family: 'Press Start 2P', system-ui, sans-serif !important;
+  font-size: 24px !important;
+  line-height: 1.4 !important;
+  color: #ffd700 !important;
+  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000 !important;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="light"] .mario-stage-title {
+  color: #e52521 !important;
+}
+
+.mario-stage-desc {
+  padding: 10px 24px 16px 24px;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .mario-stage-desc {
+  color: #334155 !important;
+}
+
+/* Quest Scroll (Learning Objectives) */
+.mario-quest-scroll {
+  margin: 0 24px 24px 24px !important;
+  background: #090517 !important;
+  border: 3px solid #ffc700 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+  padding: 18px !important;
+}
+
+[data-theme="light"] .mario-quest-scroll {
+  background: #fdf6e2 !important;
+  border: 3px solid #b58900 !important;
+}
+
+.mario-quest-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #ffd700 !important;
+  border-bottom: 2px dashed #ffc700;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+[data-theme="light"] .mario-quest-header {
+  color: #b58900 !important;
+  border-bottom-color: #b58900;
+}
+
+.mario-obj-head-icon {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+}
+
+.mario-objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.mario-obj-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f1f5f9;
+}
+
+[data-theme="light"] .mario-obj-item {
+  color: #1e293b;
+}
+
+.mario-obj-coin {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+/* Hero Warp Zone Banner */
+.mario-hero-warp-banner {
+  margin: 0 24px 24px 24px !important;
+  background: linear-gradient(135deg, #022b10 0%, #05481d 100%) !important;
+  border: 3px solid #00a800 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+}
+
+.mario-warp-pill {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #ffd700;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mario-banner-title {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 13px !important;
+  color: #ffffff !important;
+}
+
+.mario-banner-desc {
+  font-size: 13px !important;
+  color: #a7f3d0 !important;
+}
+
+.mario-hero-warp-btn {
+  background: #00a800 !important;
+  color: #ffffff !important;
+  border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 #000 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 10px !important;
+  padding: 12px 18px !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.mario-hero-warp-btn:hover {
+  background: #00c900 !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #000 !important;
+}
+
+.mario-hero-pipe-icon {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+/* ── Theory Section Cards (Level Stages) ─────────────────────── */
+.mario-stage-section-card {
+  background: #140d2b !important;
+  border: 3px solid #000 !important;
+  box-shadow: 5px 5px 0 #000 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  margin-bottom: 32px !important;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 350px;
+}
+
+[data-theme="light"] .mario-stage-section-card {
+  background: #ffffff !important;
+}
+
+.mario-stage-header-stripe {
+  background: #000000;
+  border-bottom: 3px solid #ffc700;
+  padding: 14px 22px;
+}
+
+.mario-section-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.mario-stage-qblock {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.mario-stage-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #ffd700;
+  letter-spacing: 0.05em;
+}
+
+.mario-section-heading {
+  font-family: 'Press Start 2P', system-ui, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+.mario-markdown-body {
+  padding: 20px 24px 6px 24px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+[data-theme="light"] .mario-markdown-body,
+.light .mario-markdown-body {
+  color: #1e293b !important;
+}
+
+.mario-markdown-body p {
+  margin-bottom: 14px;
+}
+
+.mario-markdown-body strong {
+  color: #ffd700;
+  font-weight: 700;
+}
+
+[data-theme="light"] .mario-markdown-body strong,
+.light .mario-markdown-body strong {
+  color: #0f172a !important;
+}
+
+.mario-markdown-body .katex,
+.mario-markdown-body .katex * {
+  color: #38bdf8 !important;
+  font-weight: 600;
+}
+
+[data-theme="light"] .mario-markdown-body .katex,
+[data-theme="light"] .mario-markdown-body .katex *,
+.light .mario-markdown-body .katex,
+.light .mario-markdown-body .katex * {
+  color: #0284c7 !important;
+  font-weight: 600;
+}
+
+/* ── Formula Scoreboard ──────────────────────────────────────── */
+.mario-formula-scoreboard {
+  margin: 20px 24px !important;
+  background: #060914 !important;
+  border: 3px solid #00f2ff !important;
+  box-shadow: 5px 5px 0 #000000 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+[data-theme="light"] .mario-formula-scoreboard,
+.light .mario-formula-scoreboard {
+  background: #060914 !important;
+  border: 3px solid #00f2ff !important;
+  box-shadow: 5px 5px 0 #000000 !important;
+}
+
+.mario-formula-topbar {
+  background: #000000 !important;
+  border-bottom: 2px solid #00f2ff !important;
+  padding: 10px 18px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+[data-theme="light"] .mario-formula-topbar,
+.light .mario-formula-topbar {
+  background: #000000 !important;
+  border-bottom: 2px solid #00f2ff !important;
+}
+
+.mario-formula-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 8.5px !important;
+  color: #00f2ff !important;
+  letter-spacing: 0.05em !important;
+  text-shadow: 0 0 8px rgba(0, 242, 255, 0.6) !important;
+}
+
+.mario-formula-coin {
+  width: 14px !important;
+  height: 14px !important;
+  image-rendering: pixelated !important;
+  flex-shrink: 0 !important;
+}
+
+.mario-copy-btn {
+  background: #111a36 !important;
+  border: 1px solid #00f2ff !important;
+  color: #00f2ff !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 8px !important;
+  padding: 5px 12px !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.15s ease !important;
+}
+
+.mario-copy-btn:hover {
+  background: #00f2ff !important;
+  color: #000000 !important;
+  border-color: #00f2ff !important;
+}
+
+.mario-katex-container {
+  padding: 24px 20px !important;
+  font-size: 20px !important;
+  background: #060914 !important;
+  color: #ffd700 !important;
+  overflow-x: auto !important;
+  text-align: center !important;
+}
+
+.mario-katex-container p {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ── GUARANTEED ULTRA-HIGH VISIBILITY FOR ALL KATEX MATH IN FORMULA SCOREBOARD ── */
+.mario-formula-scoreboard .katex,
+.mario-formula-scoreboard .katex *,
+.mario-formula-scoreboard .katex-display,
+.mario-formula-scoreboard .katex-html,
+.mario-formula-scoreboard .base,
+.mario-formula-scoreboard .mord,
+.mario-formula-scoreboard .mbin,
+.mario-formula-scoreboard .mrel,
+.mario-formula-scoreboard .mopen,
+.mario-formula-scoreboard .mclose,
+.mario-formula-scoreboard .mpunct,
+.mario-formula-scoreboard .minner,
+.mario-formula-scoreboard .mop,
+.mario-formula-scoreboard .mathnormal,
+.mario-formula-scoreboard .mathbf,
+.mario-formula-scoreboard .mathrm,
+.mario-formula-scoreboard .amsrm,
+[data-theme="light"] .mario-formula-scoreboard .katex,
+[data-theme="light"] .mario-formula-scoreboard .katex *,
+[data-theme="light"] .mario-formula-scoreboard .katex-display,
+[data-theme="light"] .mario-formula-scoreboard .formula-katex-display,
+[data-theme="light"] .mario-formula-scoreboard .mario-katex-container,
+[data-theme="light"] .mario-formula-scoreboard .mario-katex-container *,
+.light .mario-formula-scoreboard .katex,
+.light .mario-formula-scoreboard .katex * {
+  color: #ffd700 !important;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.45), 0 0 2px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Delimiters, brackets, and matrix braces in high-contrast cyan */
+.mario-formula-scoreboard .mopen,
+.mario-formula-scoreboard .mclose,
+.mario-formula-scoreboard .delimsizing,
+.mario-formula-scoreboard .delimcenter,
+[data-theme="light"] .mario-formula-scoreboard .mopen,
+[data-theme="light"] .mario-formula-scoreboard .mclose,
+[data-theme="light"] .mario-formula-scoreboard .delimsizing,
+[data-theme="light"] .mario-formula-scoreboard .delimcenter,
+.light .mario-formula-scoreboard .mopen,
+.light .mario-formula-scoreboard .mclose {
+  color: #00f2ff !important;
+  text-shadow: 0 0 8px rgba(0, 242, 255, 0.6) !important;
+}
+
+/* Fraction lines and square roots in golden border */
+.mario-formula-scoreboard .frac-line,
+[data-theme="light"] .mario-formula-scoreboard .frac-line,
+.light .mario-formula-scoreboard .frac-line {
+  border-bottom-color: #ffd700 !important;
+}
+
+.mario-formula-caption {
+  background: #0a0e20 !important;
+  border-top: 1px solid rgba(0, 242, 255, 0.25) !important;
+  padding: 10px 20px !important;
+  font-size: 13px !important;
+  color: #38bdf8 !important;
+  font-style: italic !important;
+  text-align: center !important;
+  letter-spacing: 0.02em !important;
+}
+
+[data-theme="light"] .mario-formula-caption,
+.light .mario-formula-caption {
+  background: #0a0e20 !important;
+  color: #38bdf8 !important;
+  border-top: 1px solid rgba(0, 242, 255, 0.25) !important;
+}
+
+/* ── Mario Callout Cards ─────────────────────────────────────── */
+.mario-callout-card {
+  margin: 18px 24px !important;
+  border: 3px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px !important;
+}
+
+.mario-callout-card.insight {
+  background: #1a103c !important;
+  border-left: 6px solid #ffd700 !important;
+}
+
+.mario-callout-card.tip {
+  background: #0a2612 !important;
+  border-left: 6px solid #44d62c !important;
+}
+
+.mario-callout-card.warning {
+  background: #380a0a !important;
+  border-left: 6px solid #e52521 !important;
+}
+
+.mario-callout-card.info {
+  background: #08203c !important;
+  border-left: 6px solid #60a5fa !important;
+}
+
+.mario-callout-img {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mario-callout-title {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 10px !important;
+  color: #ffffff !important;
+  margin: 0 0 6px 0 !important;
+}
+
+.mario-callout-text {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: #e2e8f0 !important;
+  margin: 0 !important;
+}
+
+/* Takeaway Banner */
+.mario-takeaway-banner {
+  margin: 18px 24px 24px 24px !important;
+  background: #1e1338 !important;
+  border: 3px solid #ffc700 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+  padding: 14px 20px !important;
+}
+
+.mario-takeaway-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #ffd700;
+  margin-bottom: 6px;
+}
+
+.mario-takeaway-star {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+  animation: mario-star-shine 0.8s infinite alternate;
+}
+
+.mario-takeaway-text {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: #f8fafc !important;
+  font-weight: 500;
+}
+
+/* ── Battle Stats Table ──────────────────────────────────────── */
+.mario-battle-stats-card {
+  background: #140d2b !important;
+  border: 4px solid #000 !important;
+  box-shadow: 6px 6px 0 #000 !important;
+  border-radius: 0 !important;
+  overflow: hidden;
+  margin-bottom: 32px !important;
+  padding: 0 !important;
+}
+
+[data-theme="light"] .mario-battle-stats-card {
+  background: #ffffff !important;
+}
+
+.mario-battle-header {
+  background: #000000;
+  border-bottom: 3px solid #ffc700;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mario-battle-header h3 {
+  font-size: 12px;
+  color: #ffd700;
+  margin: 0;
+}
+
+.mario-battle-head-icon {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+}
+
+.mario-table-wrapper {
+  overflow-x: auto;
+}
+
+.mario-battle-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.mario-battle-table th {
+  background: #0b071a;
+  border: 2px solid #000;
+  padding: 12px 16px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #60a5fa;
+  text-align: left;
+}
+
+.mario-battle-table td {
+  border: 1px solid #20173e;
+  padding: 14px 16px;
+  line-height: 1.5;
+}
+
+[data-theme="light"] .mario-battle-table td {
+  border: 1px solid #e2e8f0;
+}
+
+.mario-battle-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mario-stat-boost {
+  display: inline-block;
+  background: rgba(68, 214, 44, 0.15);
+  border: 1px solid #44d62c;
+  color: #44d62c;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 4px 8px;
+}
+
+/* ── Bowser Boss Checkpoint Quiz ─────────────────────────────── */
+.mario-checkpoint-section {
+  margin-top: 24px;
+}
+
+.mario-single-quiz-card {
+  background: #140d2b !important;
+  border: 4px solid #000 !important;
+  box-shadow: 6px 6px 0 #000 !important;
+  border-radius: 0 !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+[data-theme="light"] .mario-single-quiz-card {
+  background: #ffffff !important;
+}
+
+.mario-quiz-header {
+  background: #000000;
+  border-bottom: 3px solid #e52521;
+  padding: 16px 22px;
+}
+
+.mario-quiz-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #e52521;
+  margin-bottom: 10px;
+}
+
+.mario-quiz-tag-icon {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.mario-quiz-q-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #ffffff;
+  margin: 0;
+  font-weight: 600;
+}
+
+.mario-quiz-options-list {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mario-quiz-opt-btn {
+  background: #1c153b !important;
+  border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 #000 !important;
+  border-radius: 0 !important;
+  padding: 14px 18px !important;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #f1f5f9 !important;
+  font-size: 14px !important;
+  cursor: pointer;
+  transition: all 0.15s ease !important;
+  text-align: left;
+}
+
+[data-theme="light"] .mario-quiz-opt-btn {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.mario-quiz-opt-btn:hover:not(:disabled) {
+  background: #2a1f54 !important;
+  border-color: #ffd700 !important;
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 #000 !important;
+}
+
+.mario-opt-badge {
+  background: #000000 !important;
+  color: #ffd700 !important;
+  border: 1px solid #ffd700 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 10px !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mario-quiz-opt-btn.correct {
+  background: #0a3314 !important;
+  border-color: #44d62c !important;
+}
+
+.mario-quiz-opt-btn.incorrect {
+  background: #3b0e0e !important;
+  border-color: #ef4444 !important;
+}
+
+.mario-feedback-banner {
+  margin: 0 22px 22px 22px;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  padding: 16px 20px;
+}
+
+.mario-feedback-banner.success {
+  background: #0c3817;
+  border-left: 6px solid #44d62c;
+}
+
+.mario-feedback-banner.error {
+  background: #3a0d0d;
+  border-left: 6px solid #ef4444;
+}
+
+.mario-feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #ffd700;
+  margin-bottom: 8px;
+}
+
+.mario-feedback-icon {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+}
+
+.mario-feedback-body {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+/* Multi-quiz Mario styles */
+.mario-multi-quiz-card {
+  background: #140d2b !important;
+  border: 4px solid #000 !important;
+  box-shadow: 6px 6px 0 #000 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.mario-multi-q-card {
+  background: #1a1238 !important;
+  border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 #000 !important;
+  border-radius: 0 !important;
+  margin: 16px 22px !important;
+  padding: 16px !important;
+}
+
+.mario-q-title {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+}
+
+.mario-q-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #ffd700;
+}
+
+.mario-q-explanation {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 2px solid #000;
+  font-size: 12px;
+}
+
+.mario-q-explanation.correct {
+  background: #082910;
+  color: #a7f3d0;
+  border-color: #44d62c;
+}
+
+.mario-q-explanation.incorrect {
+  background: #330b0b;
+  color: #fca5a5;
+  border-color: #ef4444;
+}
+
+.mario-submit-btn {
+  background: #e52521 !important;
+  color: #ffffff !important;
+  border: 3px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 11px !important;
+  padding: 14px 24px !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+}
+
+.mario-submit-btn:hover:not(:disabled) {
+  background: #ff3b30 !important;
+  transform: translate(-1px, -1px);
+}
+
+.mario-result-banner {
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0 #000;
+  border-radius: 0 !important;
+  padding: 20px !important;
+}
+
+.mario-retry-btn {
+  background: #0f62fe !important;
+  color: #ffffff !important;
+  border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 #000 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 10px !important;
+  padding: 10px 18px !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+}
+
+/* Manual Complete Card */
+.mario-manual-card {
+  margin-top: 24px;
+}
+
+.mario-mark-btn {
+  background: #00a800 !important;
+  color: #ffffff !important;
+  border: 3px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 11px !important;
+  padding: 14px 24px !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Pagination Footer (Stage Clear Motif) ───────────────────── */
+.mario-stage-footer {
+  border-top: 3px solid #000 !important;
+  padding-top: 28px !important;
+  margin-top: 40px !important;
+}
+
+.mario-footer-card {
+  background: #140d2b !important;
+  border: 3px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+  padding: 14px 18px !important;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mario-footer-card:hover {
+  background: #231747 !important;
+  border-color: #ffd700 !important;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000 !important;
+}
+
+.mario-footer-card .nav-sub {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 8px !important;
+  color: #ffd700 !important;
+}
+
+.mario-footer-card .nav-title {
+  font-size: 13px !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.mario-footer-close-btn {
+  background: #000000 !important;
+  border: 2px solid #3b4252 !important;
+  color: #94a3b8 !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 9px !important;
+  padding: 12px 18px !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+}
+
+.mario-footer-close-btn:hover {
+  border-color: #ffd700 !important;
+  color: #ffd700 !important;
+}
+
+.mario-footer-run-sprite {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+  animation: mario-run-bounce 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes mario-run-bounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
